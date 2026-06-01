@@ -245,4 +245,40 @@ Ajanın talimatları / kişiliği burada (sistem promptu).
 
 ---
 
+## 🏆 Faz 10 — Usta Workflow
+
+> ✅ Tamamlandı · Mini Pano'ya localStorage kalıcılığı uçtan uca usta zinciriyle eklendi.
+
+**Öğrendiklerim**
+- **Usta zinciri:** Plan (Faz 4) → Uygula → code-reviewer (Faz 6) → Commit (Faz 5) → Test (Faz 11). Tek tek beceri değil, **bir akış yönetmek.**
+- Capstone özellik (localStorage), Faz 4'te YAGNI ile ertelenmişti; gereksinim gerçek olunca eklendi.
+- Aynı işte Faz 6'nın **HIGH bulgusu** (DOM'dan sayım kırılgan) da çözüldü → görevler artık **tek doğruluk kaynağı** olan bir diziden yönetiliyor; localStorage bu sayede temiz oturdu.
+- code-reviewer **ONAY** verdi; tek pratik öneriyi (`gorevleriKaydet`'e `try/catch`) uyguladık → depo dolu/gizli sekme durumunda çökmüyor.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Tek tek öğrenilen beceriler finalde bir **zincire** dönüştü; her parça bir öncekine bağlandı (plan disiplininden ajan incelemesine, oradan commit'e).
+
+**Bir özelliği "bitti" saymadan önce:** planla → uygula → incelet → commit → (sonra) test.
+
+---
+
+## 🧪 Faz 11 — Test & Kalite
+
+> ✅ Tamamlandı · Mini Pano çekirdek mantığı için TDD (RED→GREEN) ile 5 test yazıldı; `node --test` ile geçti.
+
+**Öğrendiklerim**
+- **TDD döngüsü canlı:** önce test (RED — başarısız), sonra mantık (GREEN — geçer). Test ilk çalıştırmada başarısız olmazsa bir şey ölçtüğünden emin olamazsın.
+- **`node --test`** Node 18+'da dahili gelir → test için **kurulum/çerçeve gerekmez** (sıfır bağımlılık).
+- **Test edilebilirlik için mantığı ayır:** DOM'a bağlı kodu test etmek zor; saf (pure) fonksiyonları ayrı bir modüle çıkarınca kolayca test edilir.
+- **AAA deseni** (Arrange-Act-Assert) ve **davranışı anlatan test isimleri** okunabilirliği artırır.
+- **Immutability'yi de test ettik:** fonksiyonlar orijinal diziyi bozmuyor, yeni dizi döndürüyor.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Bu faz aslında **benim `/yeni-faz` komutumun ürettiği** fazdı — kendi yarattığım araç, müfredata yeni ve kaliteli bir konu kazandırdı.
+- Test için ağır bir kurulum gerekmiyormuş; `node --test` tek başına yetiyor.
+
+**DRY notu:** Saf mantık ayrı modüle çıkınca tekrar oluşmaması için `index.html` de o modülü kullanacak şekilde bağlanmalı (gerçek projede yapılır).
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->

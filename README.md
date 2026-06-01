@@ -41,8 +41,8 @@ Yolculuk **11 fazdan** oluşur. Her faz bir öncekinin üzerine inşa edilir. Ta
 | 7 | **Hooks & Otomasyon** | `settings.json`, PreToolUse/PostToolUse/Stop kancaları | ✅ |
 | 8 | **MCP & Genişletme** | Harici araç/servis bağlama (MCP sunucuları) | ✅ |
 | 9 | **Skills & Özel Komutlar** | Kendi slash komutların, skill'ler, eklentiler | ✅ |
-| 10 | **Usta Workflow** | Bir özelliği baştan sona sadece CLI ile teslim etmek | ⬜ |
-| 11 | **Test & Kalite** | TDD döngüsü, test piramidi, `tdd-guide` agent, coverage | ⬜ |
+| 10 | **Usta Workflow** | Bir özelliği baştan sona sadece CLI ile teslim etmek | ✅ |
+| 11 | **Test & Kalite** | TDD döngüsü, test piramidi, `tdd-guide` agent, coverage | ✅ |
 
 ---
 
