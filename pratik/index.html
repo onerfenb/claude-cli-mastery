@@ -11,7 +11,7 @@
       --renk-arkaplan: #0f172a;        /* sayfa arka planı (koyu lacivert) */
       --renk-kart: #1e293b;            /* kart yüzeyi */
       --renk-metin: #e2e8f0;           /* ana metin */
-      --renk-soluk: #94a3b8;           /* ikincil/soluk metin */
+      --renk-soluk: #cbd5e1;           /* ikincil metin — kontrast için açıldı (a11y 1.4.3) */
       --renk-vurgu: #38bdf8;           /* vurgu (buton, odak) */
       --bosluk: 16px;                  /* standart boşluk birimi */
       --radius: 12px;                  /* köşe yuvarlaklığı */
@@ -44,7 +44,14 @@
     h1 { font-size: 1.6rem; margin-bottom: 4px; }
     .alt-baslik { color: var(--renk-soluk); font-size: 0.9rem; margin-bottom: var(--bosluk); }
 
-    /* ---- Görev ekleme satırı (input + buton) ---- */
+    /* ---- Ekran okuyucuya özel, gözle görünmeyen etiket (a11y) ---- */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ---- Görev ekleme satırı (artık bir <form>) ---- */
     .ekle-satiri { display: flex; gap: 8px; margin-bottom: var(--bosluk); }
 
     #gorevGirdi {
@@ -52,13 +59,17 @@
       padding: 10px 12px;
       border: 1px solid #334155;
       border-radius: 8px;
-      background: #0f172a;
+      background: var(--renk-arkaplan);  /* token ile tutarlı (sabit hex kaldırıldı) */
       color: var(--renk-metin);
       font-size: 0.95rem;
-      transition: border-color 150ms ease;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
     }
-    /* Odaklanınca vurgulu kenarlık (designed focus state) */
-    #gorevGirdi:focus { outline: none; border-color: var(--renk-vurgu); }
+    /* Odaklanınca renk + görünür halka: tek başına renge dayanmaz (a11y 2.4.7/2.4.11) */
+    #gorevGirdi:focus {
+      outline: none;
+      border-color: var(--renk-vurgu);
+      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.4);
+    }
 
     #ekleBtn {
       padding: 10px 18px;
@@ -73,6 +84,13 @@
     #ekleBtn:hover { opacity: 0.9; }
     #ekleBtn:active { transform: scale(0.96); }   /* basılınca küçülme hissi */
 
+    /* Klavye ile gezerken görünür odak halkası (a11y 2.4.7) */
+    #ekleBtn:focus-visible,
+    .sil-btn:focus-visible {
+      outline: 2px solid var(--renk-vurgu);
+      outline-offset: 2px;
+    }
+
     /* ---- Görev listesi ---- */
     ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 
@@ -81,16 +99,27 @@
       justify-content: space-between;
       align-items: center;
       padding: 10px 12px;
-      background: #0f172a;
+      background: var(--renk-arkaplan);  /* token ile tutarlı */
       border-radius: 8px;
-      animation: belir 200ms ease;     /* eklenince yumuşak beliriş */
+      animation: belir 200ms ease;       /* eklenince yumuşak beliriş */
     }
-    @keyframes belir { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; } }
+    /* 'to' kısmında transform da sıfırlanır — niyet açık, interpolasyon belirsizliği yok */
+    @keyframes belir {
+      from { opacity: 0; transform: translateY(-4px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
 
-    /* Sil butonu (✕) */
+    /* Sil butonu (✕) — dokunma hedefi min 24x24 (a11y 2.5.8) */
     .sil-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      min-height: 24px;
+      padding: 4px;
       background: none;
       border: none;
+      border-radius: 6px;
       color: var(--renk-soluk);
       font-size: 1.1rem;
       cursor: pointer;
@@ -100,18 +129,27 @@
 
     /* Liste boşken gösterilen mesaj */
     .bos-durum { color: var(--renk-soluk); text-align: center; padding: var(--bosluk) 0; font-size: 0.9rem; }
+
+    /* Hareket azaltma tercihi olan kullanıcılarda animasyonu kapat (a11y 2.3.3) */
+    @media (prefers-reduced-motion: reduce) {
+      .gorev { animation: none; }
+      * { transition: none !important; }
+    }
   </style>
 </head>
 <body>
   <main class="pano">
     <h1>Kişisel Mini Pano</h1>
-    <p class="alt-baslik" id="altBaslik">Bugün ne yapacaksın?</p>
+    <!-- aria-live: sayaç değişince ekran okuyucu otomatik duyurur (a11y 4.1.3) -->
+    <p class="alt-baslik" id="altBaslik" aria-live="polite">Bugün ne yapacaksın?</p>
 
-    <!-- Görev ekleme alanı -->
-    <div class="ekle-satiri">
+    <!-- Görev ekleme alanı artık bir <form>: Enter'ı native destekler, "form" rolü bildirir -->
+    <form class="ekle-satiri" id="ekleForm">
+      <!-- Gerçek etiket (gözle gizli ama ekran okuyucu için var) — placeholder bir etiket değildir -->
+      <label for="gorevGirdi" class="sr-only">Yeni görev</label>
       <input type="text" id="gorevGirdi" placeholder="Yeni görev yaz..." autocomplete="off">
-      <button id="ekleBtn">Ekle</button>
-    </div>
+      <button type="submit" id="ekleBtn">Ekle</button>
+    </form>
 
     <!-- Görevlerin listeleneceği alan -->
     <ul id="gorevListesi"></ul>
@@ -119,29 +157,31 @@
 
   <script>
     // ---- Sık kullanılan DOM elemanlarını bir kez seçip saklıyoruz ----
+    const form = document.getElementById("ekleForm");
     const girdi = document.getElementById("gorevGirdi");
-    const ekleBtn = document.getElementById("ekleBtn");
     const liste = document.getElementById("gorevListesi");
     const altBaslik = document.getElementById("altBaslik");
 
+    // ---- Görev sayısını DOM'dan saymak yerine güvenilir bir sayaçta tutuyoruz ----
+    let gorevSayisi = 0;
+
     // ---- Alt başlığı ve boş durum mesajını güncelleyen yardımcı fonksiyon ----
     function durumGuncelle() {
-      const adet = liste.querySelectorAll(".gorev").length;  // mevcut görev sayısı
-
-      // Liste boşsa teşvik edici bir boş-durum mesajı göster
-      if (adet === 0) {
+      if (gorevSayisi === 0) {
+        // Liste boşsa teşvik edici bir boş-durum mesajı göster
         altBaslik.textContent = "Henüz görev yok. İlkini ekle!";
         if (!liste.querySelector(".bos-durum")) {
-          const bos = document.createElement("li");
-          bos.className = "bos-durum";
-          bos.textContent = "Liste boş 🌱";
-          liste.appendChild(bos);
+          const bosEleman = document.createElement("li");
+          bosEleman.className = "bos-durum";
+          // Emoji dekoratif; ekran okuyucudan gizle (a11y 1.1.1)
+          bosEleman.innerHTML = 'Liste boş <span aria-hidden="true">🌱</span>';
+          liste.appendChild(bosEleman);
         }
       } else {
         // Görev varsa sayıyı yaz ve varsa boş-durum mesajını kaldır
-        altBaslik.textContent = adet + " görev bekliyor";
-        const bos = liste.querySelector(".bos-durum");
-        if (bos) bos.remove();
+        altBaslik.textContent = gorevSayisi + " görev bekliyor";
+        const mevcutBos = liste.querySelector(".bos-durum");
+        if (mevcutBos) mevcutBos.remove();
       }
     }
 
@@ -159,28 +199,33 @@
       const yazi = document.createElement("span");
       yazi.textContent = metin;
 
-      // Her göreve bir sil (✕) butonu ekle
+      // Her göreve bir sil (✕) butonu ekle — ekran okuyucu için anlamlı bir ad ver (a11y 4.1.2)
       const silBtn = document.createElement("button");
+      silBtn.type = "button";                 // form içinde olmadığından submit'i tetiklemesin
       silBtn.className = "sil-btn";
       silBtn.textContent = "✕";
+      silBtn.setAttribute("aria-label", "Görevi sil: " + metin);
       silBtn.addEventListener("click", () => {
-        li.remove();        // görevi DOM'dan kaldır
-        durumGuncelle();    // sayıyı/boş durumu yenile
+        li.remove();          // görevi DOM'dan kaldır
+        gorevSayisi--;        // sayacı azalt
+        durumGuncelle();      // sayıyı/boş durumu yenile
+        girdi.focus();        // odağı boşa düşürme; tekrar girdiye taşı (a11y 2.4.3)
       });
 
       li.appendChild(yazi);
       li.appendChild(silBtn);
       liste.appendChild(li);
 
-      girdi.value = "";   // input'u temizle
-      girdi.focus();      // bir sonraki görev için hazır ol
-      durumGuncelle();
+      gorevSayisi++;       // sayacı artır
+      girdi.value = "";    // input'u temizle
+      girdi.focus();       // bir sonraki görev için hazır ol
+      durumGuncelle();     // tek çağrı yeterli (önceki çift çağrı kaldırıldı)
     }
 
-    // ---- Olay dinleyicileri: butona tıklama + input'ta Enter tuşu ----
-    ekleBtn.addEventListener("click", gorevEkle);
-    girdi.addEventListener("keydown", (e) => {
-      if (e.key === "Enter") gorevEkle();
+    // ---- Form gönderimi: Ekle butonu VEYA Enter, ikisi de buraya düşer ----
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();   // sayfanın yeniden yüklenmesini engelle
+      gorevEkle();
     });
 
     // ---- Sayfa ilk açıldığında boş durumu göster ----
