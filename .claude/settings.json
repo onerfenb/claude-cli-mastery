@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit",
+        "command": "echo [hook] bir dosya duzenlendi >> hook-gunlugu.txt",
+        "description": "Her dosya düzenlemesinden sonra güvenli bir günlük satırı ekler (zararsız demo)"
+      }
+    ]
+  }
+}

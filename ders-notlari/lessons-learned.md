@@ -126,4 +126,23 @@
 
 ---
 
+## 🪝 Faz 7 — Hooks & Otomasyon
+
+> ✅ Tamamlandı · `settings.json` yapısı incelendi, repoya güvenli bir demo hook (PostToolUse) eklendi.
+
+**Öğrendiklerim**
+- **`settings.json`** = `/config`'in arkasındaki dosya. İki seviye: global (`~/.claude/`) ve proje (`<proje>/.claude/`). Proje, global'i ezer.
+- **`settings.local.json`** → `permissions.allow` listesi: "şu komutlara hep izin ver" (izin modunun kalıcı, ince ayarlı hali).
+- **Hook** = bir olayda otomatik çalışan komut. Tipler: **PreToolUse** (önce/engelle), **PostToolUse** (sonra/format-lint), **Stop** (oturum sonu). `matcher` + `command` ile tanımlanır.
+- **Hook'lar neden çalışmaz? (2 altın sebep):** (1) Claude **başlatıldığı dizinin** `.claude/settings.json`'ını okur — yanlış klasördeyse görmez. (2) Hook'lar **oturum başında** yüklenir — değişiklik için yeniden başlatmak gerekir.
+- Hook'lar gerçek komut çalıştırır → **güvenli/yerel** komutlarla, küçük başlayarak kurulur.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Gerçek bir güvenlik bulgusu: global `settings.json`'da plaintext sırlar (Supabase token, SAP şifresi) ve kapalı TLS doğrulaması vardı. **Ders:** ayar dosyalarına asla düz metin sır yazma; ortam değişkeni/secret manager kullan, sızanı rotate et.
+
+**Hangi tekrarlı işi otomatikleştirebilirim?**
+- Düzenleme sonrası otomatik format/lint (PostToolUse), büyük dosya yazımını engelleme (PreToolUse), oturum sonu build kontrolü (Stop).
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->

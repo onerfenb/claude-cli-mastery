@@ -11,3 +11,6 @@ desktop.ini
 # Geçici / log dosyaları
 *.log
 *.tmp
+
+# Hook demo günlüğü (Faz 7)
+hook-gunlugu.txt
