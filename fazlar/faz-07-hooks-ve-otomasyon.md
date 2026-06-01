@@ -34,16 +34,23 @@ Belirli bir **olay** gerçekleştiğinde **otomatik çalışan bir komut**. Üç
     "PostToolUse": [
       {
         "matcher": "Write|Edit",
-        "command": "echo Dosya guncellendi: $FILE_PATH",
-        "description": "Her düzenlemeden sonra bilgi yaz"
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo [hook] bir dosya duzenlendi >> hook-gunlugu.txt"
+          }
+        ]
       }
     ]
   }
 }
 ```
 - `matcher` → hangi araçlarda tetiklensin (örn. `Write`, `Edit`, `Bash`)
-- `command` → çalıştırılacak komut
-- `$FILE_PATH` → hook'a geçilen bilgi (değişen dosya yolu)
+- **`hooks`** → matcher eşleşince çalışacak işlerin **dizisi** (dikkat: `command`'ı doğrudan değil, bu dizinin içine koyarsın!)
+- `type: "command"` + `command` → çalıştırılacak komut
+
+> ⚠️ **Sık yapılan hata:** `matcher` ile aynı seviyede doğrudan `command` yazmak şema hatası verir
+> (`hooks: Expected array, but received undefined`). `command` mutlaka iç **`hooks` dizisinin** içinde, `type: "command"` ile birlikte olmalı. Aracın hata mesajı doğru formatı söyler — ona güven.
 
 ### ⚠️ Güvenlik
 Hook'lar gerçek komut çalıştırır. Kötü bir hook zarar verebilir. Kurallar:

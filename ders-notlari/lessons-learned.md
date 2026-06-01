@@ -139,6 +139,7 @@
 
 **Beni şaşırtan / fark ettiğim şey**
 - Gerçek bir güvenlik bulgusu: global `settings.json`'da plaintext sırlar (Supabase token, SAP şifresi) ve kapalı TLS doğrulaması vardı. **Ders:** ayar dosyalarına asla düz metin sır yazma; ortam değişkeni/secret manager kullan, sızanı rotate et.
+- **Hook şema tuzağı (canlı yaşandı):** `matcher` ile aynı seviyede doğrudan `command` yazmak hata verir (`hooks: Expected array`). Doğrusu: `matcher` + iç **`hooks` dizisi** + `{ "type": "command", "command": "..." }`. **Ders:** örnekler bile eksik olabilir; **aracın hata mesajı en güvenilir kaynaktır.**
 
 **Hangi tekrarlı işi otomatikleştirebilirim?**
 - Düzenleme sonrası otomatik format/lint (PostToolUse), büyük dosya yazımını engelleme (PreToolUse), oturum sonu build kontrolü (Stop).
