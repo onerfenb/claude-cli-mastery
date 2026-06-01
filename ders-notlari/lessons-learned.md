@@ -205,4 +205,44 @@
 
 ---
 
+## 📐 Referans — Hook / Skill / Agent / Komut
+
+> Dört genişletme aracının özeti. Hepsi temelde **bir dosyadır**; CLI ustalığı bu dosyaları yazabilmektir.
+
+### Karşılaştırma
+| | Nedir | Tetiklenme | Nerede tanımlanır |
+|---|-------|-----------|-------------------|
+| 🪝 **Hook** | Olayda çalışan komut | **Otomatik** (olay) | `settings.json` → `hooks` |
+| 🧩 **Skill** | Bilgi/talimat paketi | **Otomatik** (uygunluk) | `skills/<ad>/SKILL.md` |
+| 🤖 **Agent** | Ayrı bağlamlı uzman işçi | **Yarı-otomatik** (niyet/delege) | `.claude/agents/<ad>.md` |
+| ⌨️ **Komut** | Hazır prompt şablonu | **Manuel** (`/ad`) | `.claude/commands/<ad>.md` |
+
+### Hook nasıl yaratılır
+`settings.json`'a doğru şemayla yaz (matcher + iç `hooks` dizisi):
+```json
+{ "hooks": { "PostToolUse": [ { "matcher": "Write|Edit",
+  "hooks": [ { "type": "command", "command": "..." } ] } ] } }
+```
+**Kullanım:** Otomatik — o dizinde `claude` açıkken olay olunca kendiliğinden çalışır.
+
+### Agent nasıl yaratılır
+`.claude/agents/<ad>.md` — YAML frontmatter + sistem promptu:
+```markdown
+---
+name: ajan-adi
+description: NE ZAMAN kullanılacağı (otomatik tetiklemeyi bu belirler)
+tools: Read, Grep, Glob
+---
+Ajanın talimatları / kişiliği burada (sistem promptu).
+```
+**Kullanım:** "şunu şu ajana incelet" de (niyet) ya da Claude `description`'a göre kendi delege eder.
+
+### Komut nasıl yaratılır
+`.claude/commands/<ad>.md` — içerik prompt şablonu; `$ARGUMENTS` ek metni alır.
+**Kullanım:** `/ad` yazarak (manuel).
+
+> **Kapsam (hepsi için ortak):** proje (`<proje>/.claude/...`) yalnızca o projede; global (`~/.claude/...`) tüm projelerde. Hepsi, `claude`'un **başlatıldığı dizinden** yüklenir.
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
