@@ -162,4 +162,28 @@
 
 ---
 
+## 🎁 Bonus — Gerçek Dünya: MCP Toparlama & Güvenlik
+
+> Müfredatın planlı parçası değildi; gerçek kurulumu incelerken çıkan, **en değerli derslerden biri.**
+
+**Olay**
+- Global `settings.json` ve `.claude.json` incelenirken aynı MCP sunucusunun (SAP ABAP) **birden fazla, dağınık** tanımı bulundu; bir kopyada **düz metin (plaintext) sırlar** vardı (DB token + SAP şifresi + kapalı TLS).
+
+**Yapılan (sırayla)**
+1. **Yedek al** → her değişiklikten önce `.bak` kopyası (geri dönülebilirlik).
+2. **Temizle** → atıl + sır içeren kopyayı `settings.json`'dan kaldır.
+3. **Rotate** → açığa çıkmış token/şifreyi ilgili panellerden yenile (sadece hesap sahibi yapabilir).
+4. **Etki taraması** → eski sırrın başka nerede geçtiğini ara (env, CLI deposu, projeler); açık kalan yok mu doğrula.
+5. **Doğru kapsama taşı** → `claude mcp remove --scope user` + `claude mcp add --scope local` ile global'den tek projeye indir.
+
+**Kalıcı dersler**
+- **`.claude.json` ≠ `settings.json`:** ilki uygulamanın iç state/geçmiş deposu (elle kurcalama), ikincisi senin düzenlediğin bildirimsel ayarlar.
+- **Sırrı config'e değil, ortam değişkenine / `.env`'e koy;** paylaşılan dosyalara (`.mcp.json`, git) asla düz metin yazma.
+- **Aracı kullandığın yere yaklaştır:** ağır/hassas/tek-projelik MCP global değil, **proje kapsamında** olmalı (`--scope local`).
+- **Rotate tek başına yetmez:** sil + rotate + "nerede kullanılıyordu?" taraması bir bütündür.
+- **OAuth > plaintext:** `needs authentication` (OAuth) yöntemi, koda şifre gömmekten her zaman daha güvenli.
+- **CLI > elle JSON:** `claude mcp add/remove/list` ile yapılan değişiklik güvenli ve geri alınabilir.
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
