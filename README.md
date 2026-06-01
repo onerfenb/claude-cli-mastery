@@ -36,7 +36,7 @@ Yolculuk **10 fazdan** oluşur. Her faz bir öncekinin üzerine inşa edilir. Ta
 | 2 | **Slash Komutları** | `/help`, `/clear`, `/compact`, `/model`, `/cost`, `/init`... | ✅ |
 | 3 | **Bağlam & Hafıza** | `CLAUDE.md`, `#` ile hafıza, bağlam penceresi yönetimi | ✅ |
 | 4 | **Plan Modu & Düşünme** | Plan mode, extended thinking, güvenli otonom çalışma | ✅ |
-| 5 | **Git ile Çalışmak** | Commit, branch, PR'ları Claude ile uçtan uca yürütmek | ⬜ |
+| 5 | **Git ile Çalışmak** | Commit, branch, PR'ları Claude ile uçtan uca yürütmek | ✅ |
 | 6 | **Subagent'lar** | Görev delegasyonu, paralel ajanlar, özel ajanlar | ⬜ |
 | 7 | **Hooks & Otomasyon** | `settings.json`, PreToolUse/PostToolUse/Stop kancaları | ⬜ |
 | 8 | **MCP & Genişletme** | Harici araç/servis bağlama (MCP sunucuları) | ⬜ |

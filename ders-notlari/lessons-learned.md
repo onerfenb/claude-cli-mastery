@@ -86,4 +86,25 @@
 
 ---
 
+## 🌿 Faz 5 — Git ile Çalışmak
+
+> ✅ Tamamlandı · Repo başlatıldı (`git init`), `main` dalına ilk commit atıldı.
+
+**Öğrendiklerim**
+- Git komutlarını ezberlemek yerine Claude'a **niyet** söylenir: "depo yap", "commit et", "geçmişi göster".
+- Akış: değişiklik → `git add` (sahneye al) → `git commit` (mesajla kaydet) → `git push` (GitHub'a gönder).
+- `git status` → "ne değişti, ne sahnede?"; `git log` → tarih defteri. **Commit öncesi durumu görmek** ustalık refleksidir.
+- **`master` → `main`:** modern/GitHub varsayılanı `main`. Yeni depoyu ona çevirdik.
+- **Commit atomiktir:** reddedince/kesilince yarım kalmaz — ya tamamen olur ya hiç olmaz.
+- **Conventional Commits:** `feat:`, `fix:`, `docs:`, `chore:`... mesaja anlam katar.
+- Windows'taki **LF/CRLF uyarıları** zararsız (satır sonu dönüşümü).
+
+**Beni şaşırtan / fark ettiğim şey**
+- Bir tool çağrısını yanlışlıkla reddetmek tehlikeli değil; işlem hiç başlamıyor, depo kirlenmiyor. Sahnedeki dosyalar bekliyordu, tek komutla devam ettik.
+
+**Ne zaman ben kontrol etmeliyim?**
+- Commit/push öncesi `git status` ve gerekiyorsa `git diff` ile neyin gittiğini doğrulamak.
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
