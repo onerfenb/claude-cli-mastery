@@ -145,4 +145,21 @@
 
 ---
 
+## 🔌 Faz 8 — MCP & Genişletme
+
+> ✅ Tamamlandı · Canlı MCP demo (Supabase docs araması) yapıldı, `/mcp` ile gerçek kurulum incelendi.
+
+**Öğrendiklerim**
+- **MCP (Model Context Protocol):** Claude'u dış sistemlere (veritabanı, SAP, Drive, web...) bağlayan ortak dil. Her MCP sunucusu yeni **araçlar (tool)** kazandırır.
+- **MCP aracı vs slash komutu:** slash komutu yerel/istemcide; MCP aracı dış sisteme uzanıp gerçek veri getirir.
+- **`/mcp` panosu:** sunucuları kaynağa göre gruplar — **User** (`.claude.json`), **claude.ai** (bulut bağlantıları), **Built-in/plugin**. Her birinin bağlantı durumu (connected / needs authentication) ve araç sayısı görünür.
+- Benim kurulumda: SAP ABAP (165 tool!), claude.ai Supabase (29), ui5 (10), cds (2) bağlı; Gmail/Calendar/Drive yetkilendirme bekliyor.
+- **Kapsam (Faz 3/7 ile tutarlı):** MCP global (`~/.claude`), proje paylaşılan (`.mcp.json`) veya proje yerel olabilir.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Tek bir MCP sunucusunun (SAP ABAP) **165 araç** kazandırması — Claude'un yetenekleri eklentilerle katlanıyor.
+- **OAuth vs plaintext:** "needs authentication" aslında güvenli giriş (OAuth) demek; Faz 7'deki plaintext şifreden çok daha doğru yöntem.
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
