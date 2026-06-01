@@ -27,7 +27,7 @@ Bu repo, **Claude Code (terminal/CLI aracı)** öğrenmek için tasarlanmış, *
 
 ## 🗺️ Yol Haritası
 
-Yolculuk **10 fazdan** oluşur. Her faz bir öncekinin üzerine inşa edilir. Tamamladıkça kutucukları işaretle:
+Yolculuk **11 fazdan** oluşur. Her faz bir öncekinin üzerine inşa edilir. Tamamladıkça kutucukları işaretle:
 
 | # | Faz | Ne Öğreneceğiz | Durum |
 |---|-----|----------------|:-----:|
@@ -42,6 +42,7 @@ Yolculuk **10 fazdan** oluşur. Her faz bir öncekinin üzerine inşa edilir. Ta
 | 8 | **MCP & Genişletme** | Harici araç/servis bağlama (MCP sunucuları) | ✅ |
 | 9 | **Skills & Özel Komutlar** | Kendi slash komutların, skill'ler, eklentiler | ✅ |
 | 10 | **Usta Workflow** | Bir özelliği baştan sona sadece CLI ile teslim etmek | ⬜ |
+| 11 | **Test & Kalite** | TDD döngüsü, test piramidi, `tdd-guide` agent, coverage | ⬜ |
 
 ---
 
