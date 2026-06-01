@@ -107,4 +107,23 @@
 
 ---
 
+## 🤖 Faz 6 — Subagent'lar
+
+> ✅ Tamamlandı · Mini Pano kodu, code-reviewer + a11y-architect ajanlarıyla PARALEL incelendi; öneriler uygulandı.
+
+**Öğrendiklerim**
+- **Subagent** = ana Claude'un bir alt-görevi devrettiği, **kendi ayrı bağlam penceresine** sahip uzman bir örnek. Sadece **özet/sonuç** geri döner; ana sohbet şişmez (bağlam izolasyonu).
+- **Paralel çalışma:** bağımsız işler aynı anda çalışır → süre = en yavaş ajan kadar. İki uzmana aynı anda inceletmek bunun örneğiydi.
+- Ajanlar **`/` ile çağrılmaz!** Üç tetik yolu: (1) niyet belirtmek ("şunu incelet"), (2) global kuralların proaktif tetiklemesi (ECC), (3) opsiyonel slash kestirmeleri (`/code-review` vb.). En yaygını niyet belirtmek; doğru ajanı Claude seçer.
+- Gerçek bulgular yakaladık: DOM'dan sayım yerine sayaç, `<form>`+`<label>`, `aria-label`, `aria-live`, focus halkaları, kontrast, hedef boyutu, `prefers-reduced-motion`.
+
+**Beni şaşırtan / fark ettiğim şey**
+- **`aria-live` ses çıkarmaz** — o, ekran okuyucular (Narrator/NVDA) içindir. Normal kullanıcı ses duymaz; görme engelli kullanıcı için değişiklikler sesli okunur. (Win+Ctrl+Enter ile Narrator açıp test edilebilir.)
+- Kod görsel olarak neredeyse aynı kaldı ama "kapağın altında" çok daha sağlam/erişilebilir oldu — görünmeyen kalite.
+
+**Ne zaman ajan kullanırım?**
+- Kod inceleme, güvenlik, planlama, erişilebilirlik gibi uzmanlık + odak gerektiren işlerde; özellikle bağımsız parçalar varsa paralel.
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
