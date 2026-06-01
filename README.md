@@ -40,7 +40,7 @@ Yolculuk **10 fazdan** oluşur. Her faz bir öncekinin üzerine inşa edilir. Ta
 | 6 | **Subagent'lar** | Görev delegasyonu, paralel ajanlar, özel ajanlar | ✅ |
 | 7 | **Hooks & Otomasyon** | `settings.json`, PreToolUse/PostToolUse/Stop kancaları | ✅ |
 | 8 | **MCP & Genişletme** | Harici araç/servis bağlama (MCP sunucuları) | ✅ |
-| 9 | **Skills & Özel Komutlar** | Kendi slash komutların, skill'ler, eklentiler | ⬜ |
+| 9 | **Skills & Özel Komutlar** | Kendi slash komutların, skill'ler, eklentiler | ✅ |
 | 10 | **Usta Workflow** | Bir özelliği baştan sona sadece CLI ile teslim etmek | ⬜ |
 
 ---

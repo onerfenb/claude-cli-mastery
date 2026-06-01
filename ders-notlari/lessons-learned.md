@@ -186,4 +186,22 @@
 
 ---
 
+## 🧩 Faz 9 — Skills & Özel Komutlar
+
+> ✅ Tamamlandı · İlk özel slash komutu `/yeni-faz` yaratıldı (`$ARGUMENTS` ile).
+
+**Öğrendiklerim**
+- **Skill vs Komut vs Agent:** Skill = Claude'un otomatik başvurduğu bilgi paketi; Komut = senin `/` ile çağırdığın hazır prompt şablonu; Agent = Claude'un delege ettiği uzman alt-görev.
+- **Özel komut = markdown dosyası:** `.claude/commands/ad.md` → `/ad`. Dosya adı = komut adı, içerik = talimat şablonu.
+- **`$ARGUMENTS`** → komuta yazdığın ek metin şablonda o yere geçer.
+- **Kapsam:** proje (`<proje>/.claude/commands/`) veya global (`~/.claude/commands/`). Komutlar da hook'lar gibi **başlatma dizininden** yüklenir → başka dizinde görünmez.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Kendi komutunu yaratmak sadece bir markdown dosyası yazmak kadar basitmiş; tekrarlı her iş (`/deploy`, `/rapor`...) tek komuta indirgenebilir.
+
+**Hangi işimi komuta dönüştürürüm?**
+- Sık tekrarlanan, şablonlaşmış işler (rapor üretme, iskelet oluşturma, standart kontrol listeleri).
+
+---
+
 <!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
