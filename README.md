@@ -12,6 +12,7 @@
 ![Format](https://img.shields.io/badge/Format-Uygulamal%C4%B1%20%2F%20Interaktif-1f6feb?style=for-the-badge)
 ![Dil](https://img.shields.io/badge/Dil-T%C3%BCrk%C3%A7e-e30a17?style=for-the-badge)
 ![Platform](https://img.shields.io/badge/Platform-Windows%20%C2%B7%20macOS%20%C2%B7%20Linux-2ea043?style=for-the-badge)
+![Lisans](https://img.shields.io/badge/Lisans-MIT-8957e5?style=for-the-badge)
 
 </div>
 
@@ -84,5 +85,10 @@ Tüm CLI yeteneklerini **tek dosyalık, tarayıcıda açılan** küçük bir ki�
 ### ⭐ Hazırsan [Faz 1 ile başla →](./fazlar/faz-01-ilk-temas.md)
 
 <sub>Bu müfredat, Claude Code ile interaktif olarak hazırlanmıştır.</sub>
+
+<br/>
+
+📜 **Lisans:** [MIT](./LICENSE) — özgürce kullan, çatalla, paylaş.
+Faydalı bulduysan ⭐ vermeyi unutma!
 
 </div>
