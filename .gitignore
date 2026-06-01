@@ -1,0 +1,13 @@
+# İşletim sistemi çöp dosyaları
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editör/IDE ayarları
+.vscode/
+.idea/
+*.swp
+
+# Geçici / log dosyaları
+*.log
+*.tmp

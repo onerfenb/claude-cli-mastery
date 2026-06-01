@@ -1,0 +1,89 @@
+# 📓 Lessons Learned — Ders Defteri
+
+> Her fazdan sonra, o fazda **gerçekten** öğrendiğin/şaşırdığın/işine yarayan şeyleri buraya yaz.
+> Bu defter, yolculuğun sonunda en değerli çıktın olacak.
+
+---
+
+## 🎬 Faz 1 — İlk Temas
+
+> ✅ Tamamlandı · `index.html` oluşturuldu, düzenlendi, kesme refleksi denendi.
+
+**Öğrendiklerim**
+- Claude Code bir **REPL**'dir; ben yazarım, Claude **araçlar** (Write/Edit/komut) kullanarak iş yapar. Durum bilgisi ekranın **en altındaki satırda** durur.
+- İyi prompt = **net niyet + bağlam**. "Dosya yap" değil, "şu klasörde şu içerikle şu dosyayı oluştur".
+- **İzin modları (`Shift+Tab`):** normal → accept edits → plan mode → auto mode. Mod sayısı/isimleri **sürüme göre değişebilir**, bu yüzden ezber değil durum satırına bakmak doğru.
+- **`Write` vs `Edit`:** olmayan dosya = `Write` (sıfırdan), olan dosyada küçük değişiklik = `Edit` (sadece hedef satır). Edit daha hızlı ve güvenli.
+- **`@` referansı:** dosya adını yazınca açılan listeden seçince Claude doğru dosyaya kilitlenir — büyük projelerde hayat kurtarır.
+- **`Esc`:** Claude'u anında durdurur — yanlış yöne gidince "fren". Reflekse dönüşmesi gerek.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Claude isteği körü körüne değil **amaca göre** yorumluyor: "sadece h1" dediğimde gerekli HTML iskeletini yine de ekledi, çünkü dosyanın çalışması için gerekliydi.
+- Sürümümde **4 mod** vardı (auto mode dahil) — dokümanlardaki 3 değil.
+
+**En çok işime yarayan kısayol/komut**
+- `Shift+Tab` (mod değiştirme) ve `Esc` (kesme).
+
+**Bir daha yaparsam farklı yapacağım şey**
+- Gerçekten ham/iskeletsiz çıktı istiyorsam bunu açıkça söylemeliyim ("HTML iskeleti olmasın").
+
+---
+
+## ⌨️ Faz 2 — Slash Komutları
+
+> ✅ Tamamlandı · `/help`, `/cost`, `/model`, `/config` denendi; `/clear` vs `/compact` kavramı öğrenildi.
+
+**Öğrendiklerim**
+- Slash komutları **modele değil, terminal istemcisine** gider. Bu yüzden çoğunu bana yazmam, kendi terminalimde çalıştırırım.
+- `/help` → tüm komut & kısayol referansı (ezberlemeye gerek yok, hep orada).
+- `/cost` → oturumdaki token/maliyet dökümü; bütçe takibi için.
+- `/model` → Opus/Sonnet/Haiku arası tek tuşla geçiş (derinlik vs hız/maliyet dengesi).
+- `/config` → kalıcı davranış ayarlarının yeri; çoğu ayar şimdilik yabancı, Faz 7'de `settings.json` ile netleşecek.
+- **`/clear` vs `/compact`:** clear = bağlamı tamamen siler (yeni/alakasız iş); compact = özetler ama bağlamı korur (aynı işe devam, oturum şiştiğinde).
+
+**Beni şaşırtan / fark ettiğim şey**
+- `/config`'te ayarların çoğunun ne işe yaradığını bilmemek normalmiş; bağlamıyla öğrenilecek.
+
+**En çok işime yarayacak 3 komut**
+- `/help`, `/cost`, `/compact`.
+
+---
+
+## 🧠 Faz 3 — Bağlam & Hafıza
+
+> ✅ Tamamlandı · Repoya `CLAUDE.md` üretildi, `#` ile kişisel hafıza eklendi, hafıza sistemi keşfedildi.
+
+**Öğrendiklerim**
+- **`CLAUDE.md`** projenin köküne konur ve her oturumda otomatik okunur — projenin Claude'a özel "kullanım kılavuzu". `/init` bunu otomatik üretir.
+- **`#`** ile yazılan not **kalıcı hafızaya** kaydedilir; gelecek oturumlarda hatırlanır. (Örn: "kod örneklerinde hep yorum isterim" → bir daha söylemeye gerek yok.)
+- Hafızanın katmanları var: **proje hafızası** (sadece bu proje) ve **kullanıcı hafızası** (tüm projeler).
+- **Bağlam penceresi (context window):** Claude'un aynı anda akılda tutabildiği metin; dolunca eskiler özetlenir. "Claude unuttu" durumunun sebebi genelde budur.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Hafıza sistemi arka planda zaten çalışıyormuş; Türkçe tercihim ve müfredat projesi en baştan kaydedilmiş. Yeni oturumda kaldığım yeri bu yüzden hatırlıyor.
+
+**Kalıcı vs geçici bilgi**
+- Kalıcı → `CLAUDE.md` / `#` hafıza. Geçici → sohbet (bağlam penceresi, kaybolabilir).
+
+---
+
+## 🧭 Faz 4 — Plan Modu & Düşünme
+
+> ✅ Tamamlandı · Plan modunda Mini Pano'ya görev ekleme özelliği eklendi (ilk gerçek özellik).
+
+**Öğrendiklerim**
+- **Plan modu** akışı: plan moduna geç → işi anlat → Claude **plan sunar** (dosyaya dokunmadan) → onayla → uygula. Yanlış yönü kod yazılmadan yakalama imkanı.
+- Plan, Claude'un neyi **yapacağını** *ve* neyi bilerek **yapmayacağını** (YAGNI) önceden gösterir; müdahale planda ucuz, kodda pahalı.
+- Onay `ExitPlanMode` ile gelir; plan ayrı bir plan dosyasına yazılır.
+- **Extended thinking:** zor işlerde "adım adım düşün" demek kaliteyi artırır; basit işlerde gereksiz.
+- Hafıza otomatik devreye girdi: "kod örneklerinde yorum isterim" tercihi sayesinde üretilen kod baştan yorumluydu — tekrar istemeye gerek kalmadı.
+
+**Beni şaşırtan / fark ettiğim şey**
+- Plan modunda Claude gerçekten hiçbir dosyaya dokunmuyor; sadece okuyup planlıyor. Kontrol tamamen bende.
+
+**Ne zaman plan modu?**
+- Büyük/riskli/çok dosyalı işler, mimari kararlar. Küçük net işlerde gerekmez.
+
+---
+
+<!-- Sonraki fazlar ilerledikçe buraya eklenecek -->
